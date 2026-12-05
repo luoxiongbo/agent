@@ -1,4 +1,5 @@
 - [jarvis_project_location](jarvis_project_location.md) - Jarvis agent project repo root and the path of its core task-management module.
+- [jarvis_task_claim_semantics](jarvis_task_claim_semantics.md) - Who claims a create_task task, claim_task prerequisites, the one-active-task-per-executor rule, and owner-only completion responsibility.
 - [jarvis_task_execution_model](jarvis_task_execution_model.md) - How tasks execute: create_task only registers; execution requires claim_task; timed requests require a schedule_cron one-shot timer.
 - [jarvis_task_lifecycle_design](jarvis_task_lifecycle_design.md) - Implementation details of the task lifecycle in agent/Jarvis/v2/tasks.py (create → claim → complete).
 - [jarvis_teammate_async_env_shell_limits](jarvis_teammate_async_env_shell_limits.md) - Async teammates cannot get interactive shell approval; do not design teammate tasks that depend on approved shell commands.

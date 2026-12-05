@@ -31,7 +31,7 @@ from anthropic import Anthropic
 # 配置
 # ---------------------------------------------------------------------------
 
-load_dotenv(Path(__file__).resolve().parent.parent.parent / ".env", override=True)
+load_dotenv(override=True)
 
 MODEL_ID = os.getenv("MODEL_ID", "claude-sonnet-4-20250514")
 client = Anthropic(
