@@ -112,7 +112,7 @@ def part2() -> None:
         config=config,
     )
     if pending := result.get("__interrupt__"):
-        print(f"Paused for review: {pending[0].value}")
+        print(f"⌛️Paused for review: {pending[0].value}")
         result = agent.invoke(
             Command(resume={
                 "type": "edit",
@@ -122,7 +122,7 @@ def part2() -> None:
             config=config,
         )
     else:
-        print("Agent completed without a review request.")
+        print("🈚️Agent completed without a review request.")
     print(result["messages"][-1].content)
 
 
@@ -217,7 +217,7 @@ class SafetyMiddleware(AgentMiddleware):
         if isinstance(message, AIMessage):
             for tool_call in message.tool_calls:
                 if "delete" in tool_call["name"].lower():
-                    print(f"[SAFETY] Review {tool_call['name']}: {tool_call['args']}")
+                    print(f"🔐[SAFETY] Review {tool_call['name']}: {tool_call['args']}")
 
 
 def part4() -> None:
@@ -235,13 +235,13 @@ def part4() -> None:
         config=config,
     )
     if pending := result.get("__interrupt__"):
-        print(f"Human approval required: {pending[0].value}")
+        print(f"🤚Human approval required: {pending[0].value}")
     else:
         print(result["messages"][-1].content)
 
 
 if __name__ == "__main__":
     # part1()
-    part2()
+    # part2()
     # part3()
-    # part4()
+    part4()
